@@ -73,3 +73,34 @@ services:
       MARIADB_RANDOM_ROOT_PASSWORD: '1'
     volumes:
     - ${APP_DATA_DIR}/data/mysql:/var/lib/mysql
+  backup:
+    image: mariadb:11.4
+    user: 1000:1000
+    restart: on-failure
+    depends_on:
+    - db
+    environment:
+      DB_PASSWORD: $APP_HAU_PLUS_MONICA_DB_PASSWORD
+    volumes:
+    - ${APP_DATA_DIR}/backups:/backups
+    entrypoint:
+    - /bin/bash
+    - -c
+    command:
+    - |
+      set -o pipefail
+      # 매일 한국 시간 새벽 4시(UTC 19시)에 DB를 백업해요. 처음 켜질 때도 한 번 백업해요.
+      while true; do
+        kst_day=$$(date -u -d '+9 hours' +%F)
+        first=$$(ls /backups/monica-*.sql.gz 2>/dev/null | head -n 1)
+        if { [ "$$(date -u +%H)" = "19" ] || [ -z "$$first" ]; } && [ ! -f "/backups/monica-$$kst_day.sql.gz" ]; then
+          f="/backups/monica-$$kst_day.sql.gz"
+          if mariadb-dump -h hau-plus-monica_db_1 -u monica -p"$$DB_PASSWORD" --single-transaction monica | gzip > "$$f.tmp"; then
+            mv "$$f.tmp" "$$f"
+            echo "backup ok: $$f"
+          else
+            echo "backup failed"
+          fi
+        fi
+        sleep 600
+      done

@@ -2,7 +2,7 @@ version: '3.7'
 services:
   app_proxy:
     environment:
-      APP_HOST: hau-monica_web_1
+      APP_HOST: hau-plus-monica_web_1
       APP_PORT: 80
   web:
     image: monica:4.1.2-apache
@@ -12,16 +12,16 @@ services:
     environment:
       APP_ENV: local
       APP_DEBUG: 'false'
-      APP_KEY: $APP_HAU_MONICA_APP_KEY
+      APP_KEY: $APP_HAU_PLUS_MONICA_APP_KEY
       APP_URL: http://umbrel.local:8735
       APP_DISABLE_SIGNUP: 'true'
       CHECK_VERSION: 'false'
       DB_CONNECTION: mysql
-      DB_HOST: hau-monica_db_1
+      DB_HOST: hau-plus-monica_db_1
       DB_PORT: 3306
       DB_DATABASE: monica
       DB_USERNAME: monica
-      DB_PASSWORD: $APP_HAU_MONICA_DB_PASSWORD
+      DB_PASSWORD: $APP_HAU_PLUS_MONICA_DB_PASSWORD
       MAIL_MAILER: log
       MAIL_DRIVER: log
     volumes:
@@ -40,16 +40,16 @@ services:
     environment:
       APP_ENV: local
       APP_DEBUG: 'false'
-      APP_KEY: $APP_HAU_MONICA_APP_KEY
+      APP_KEY: $APP_HAU_PLUS_MONICA_APP_KEY
       APP_URL: http://umbrel.local:8735
       APP_DISABLE_SIGNUP: 'true'
       CHECK_VERSION: 'false'
       DB_CONNECTION: mysql
-      DB_HOST: hau-monica_db_1
+      DB_HOST: hau-plus-monica_db_1
       DB_PORT: 3306
       DB_DATABASE: monica
       DB_USERNAME: monica
-      DB_PASSWORD: $APP_HAU_MONICA_DB_PASSWORD
+      DB_PASSWORD: $APP_HAU_PLUS_MONICA_DB_PASSWORD
       MAIL_MAILER: log
       MAIL_DRIVER: log
     volumes:
@@ -67,7 +67,7 @@ services:
     environment:
       MARIADB_DATABASE: monica
       MARIADB_USER: monica
-      MARIADB_PASSWORD: $APP_HAU_MONICA_DB_PASSWORD
+      MARIADB_PASSWORD: $APP_HAU_PLUS_MONICA_DB_PASSWORD
       MARIADB_RANDOM_ROOT_PASSWORD: '1'
     volumes:
     - ${APP_DATA_DIR}/data/mysql:/var/lib/mysql

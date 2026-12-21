@@ -82,7 +82,7 @@ services:
     environment:
       DB_PASSWORD: $APP_HAU_PLUS_MONICA_DB_PASSWORD
     volumes:
-    - ${APP_DATA_DIR}/backups:/backups
+    - ${APP_DATA_DIR}/data/backups:/backups
     - ${UMBREL_ROOT}/data/storage/downloads:/downloads
     entrypoint:
     - /bin/bash
@@ -97,6 +97,7 @@ services:
         if [ -n "$$latest" ]; then mkdir -p /downloads/monica-backups && cp "$$latest" /downloads/monica-backups/ && echo "copy ok: $$latest"; fi
       fi
       while true; do
+        wait=600
         kst_day=$$(date -u -d '+9 hours' +%F)
         first=$$(ls /backups/monica-*.sql.gz 2>/dev/null | head -n 1)
         if { [ "$$(date -u +%H)" = "19" ] || [ -z "$$first" ]; } && [ ! -f "/backups/monica-$$kst_day.sql.gz" ]; then
@@ -107,8 +108,9 @@ services:
             # 엄브럴 파일 앱(Downloads/monica-backups)에도 사본을 남겨요.
             mkdir -p /downloads/monica-backups && cp "$$f" /downloads/monica-backups/ && echo "copy ok: Downloads/monica-backups" || echo "copy to Downloads failed"
           else
-            echo "backup failed"
+            echo "backup failed, retry in 1 minute"
+            wait=60
           fi
         fi
-        sleep 600
+        sleep "$$wait"
       done

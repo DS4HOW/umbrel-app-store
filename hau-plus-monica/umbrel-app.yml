@@ -4,7 +4,7 @@ name: Monica
 tagline: 아는 사람들의 연락처와 기억을 모아 두는 개인용 CRM
 icon: https://raw.githubusercontent.com/monicahq/monica/v4.1.2/public/img/monica_512.svg
 category: social
-version: "4.1.2-ko4"
+version: "4.1.2-ko5"
 port: 8735
 description: >-
   Monica 4.1.2 개인용 관계 관리 앱에 한국어 번역을 넣은 버전이에요.
@@ -19,7 +19,7 @@ repo: https://github.com/monicahq/monica
 support: https://github.com/monicahq/monica/issues
 gallery: []
 releaseNotes: >-
-  매일 한국 시간 새벽 4시에 데이터베이스를 자동으로 백업해요. 사본은 엄브럴 파일 앱의 Downloads/monica-backups에도 남겨요.
+  백업 폴더 권한 문제를 고치고, 백업이 실패하면 1분 뒤 다시 시도해요. 사본은 엄브럴 파일 앱의 Downloads/monica-backups에도 남겨요.
 permissions:
   - STORAGE_DOWNLOADS
 dependencies: []

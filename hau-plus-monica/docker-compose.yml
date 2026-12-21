@@ -14,6 +14,7 @@ services:
       APP_DEBUG: 'false'
       APP_KEY: $APP_HAU_PLUS_MONICA_APP_KEY
       APP_URL: http://umbrel.local:8735
+      APP_TRUSTED_PROXIES: '*'
       APP_DISABLE_SIGNUP: 'true'
       CHECK_VERSION: 'false'
       DB_CONNECTION: mysql
@@ -42,6 +43,7 @@ services:
       APP_DEBUG: 'false'
       APP_KEY: $APP_HAU_PLUS_MONICA_APP_KEY
       APP_URL: http://umbrel.local:8735
+      APP_TRUSTED_PROXIES: '*'
       APP_DISABLE_SIGNUP: 'true'
       CHECK_VERSION: 'false'
       DB_CONNECTION: mysql

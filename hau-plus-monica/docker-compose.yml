@@ -83,6 +83,7 @@ services:
       DB_PASSWORD: $APP_HAU_PLUS_MONICA_DB_PASSWORD
     volumes:
     - ${APP_DATA_DIR}/backups:/backups
+    - ${UMBREL_ROOT}/data/storage/downloads:/downloads
     entrypoint:
     - /bin/bash
     - -c
@@ -90,6 +91,11 @@ services:
     - |
       set -o pipefail
       # 매일 한국 시간 새벽 4시(UTC 19시)에 DB를 백업해요. 처음 켜질 때도 한 번 백업해요.
+      # 업데이트 뒤 첫 실행이면 오늘 백업이 이미 있어도 파일 앱 사본을 한 번 만들어요.
+      if [ -z "$$(ls /downloads/monica-backups/monica-*.sql.gz 2>/dev/null)" ]; then
+        latest=$$(ls -t /backups/monica-*.sql.gz 2>/dev/null | head -n 1)
+        if [ -n "$$latest" ]; then mkdir -p /downloads/monica-backups && cp "$$latest" /downloads/monica-backups/ && echo "copy ok: $$latest"; fi
+      fi
       while true; do
         kst_day=$$(date -u -d '+9 hours' +%F)
         first=$$(ls /backups/monica-*.sql.gz 2>/dev/null | head -n 1)
@@ -98,6 +104,8 @@ services:
           if mariadb-dump -h hau-plus-monica_db_1 -u monica -p"$$DB_PASSWORD" --single-transaction monica | gzip > "$$f.tmp"; then
             mv "$$f.tmp" "$$f"
             echo "backup ok: $$f"
+            # 엄브럴 파일 앱(Downloads/monica-backups)에도 사본을 남겨요.
+            mkdir -p /downloads/monica-backups && cp "$$f" /downloads/monica-backups/ && echo "copy ok: Downloads/monica-backups" || echo "copy to Downloads failed"
           else
             echo "backup failed"
           fi

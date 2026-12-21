@@ -1,0 +1,73 @@
+version: '3.7'
+services:
+  app_proxy:
+    environment:
+      APP_HOST: hau-monica_web_1
+      APP_PORT: 80
+  web:
+    image: monica:4.1.2-apache
+    restart: on-failure
+    depends_on:
+    - db
+    environment:
+      APP_ENV: local
+      APP_DEBUG: 'false'
+      APP_KEY: $APP_HAU_MONICA_APP_KEY
+      APP_URL: http://umbrel.local:8735
+      APP_DISABLE_SIGNUP: 'true'
+      CHECK_VERSION: 'false'
+      DB_CONNECTION: mysql
+      DB_HOST: hau-monica_db_1
+      DB_PORT: 3306
+      DB_DATABASE: monica
+      DB_USERNAME: monica
+      DB_PASSWORD: $APP_HAU_MONICA_DB_PASSWORD
+      MAIL_MAILER: log
+      MAIL_DRIVER: log
+    volumes:
+    - ${APP_DATA_DIR}/data/storage:/var/www/html/storage
+    - ${APP_DATA_DIR}/korean/lang/ko:/var/www/html/resources/lang/ko:ro
+    - ${APP_DATA_DIR}/korean/lang/ko.json:/var/www/html/resources/lang/ko.json:ro
+    - ${APP_DATA_DIR}/korean/lang/en/settings.php:/var/www/html/resources/lang/en/settings.php:ro
+    - ${APP_DATA_DIR}/korean/config/lang-detector.php:/var/www/html/config/lang-detector.php:ro
+    - ${APP_DATA_DIR}/korean/js/ko.json:/var/www/html/public/js/langs/ko.json:ro
+  cron:
+    image: monica:4.1.2-apache
+    restart: on-failure
+    command: cron.sh
+    depends_on:
+    - web
+    environment:
+      APP_ENV: local
+      APP_DEBUG: 'false'
+      APP_KEY: $APP_HAU_MONICA_APP_KEY
+      APP_URL: http://umbrel.local:8735
+      APP_DISABLE_SIGNUP: 'true'
+      CHECK_VERSION: 'false'
+      DB_CONNECTION: mysql
+      DB_HOST: hau-monica_db_1
+      DB_PORT: 3306
+      DB_DATABASE: monica
+      DB_USERNAME: monica
+      DB_PASSWORD: $APP_HAU_MONICA_DB_PASSWORD
+      MAIL_MAILER: log
+      MAIL_DRIVER: log
+    volumes:
+    - ${APP_DATA_DIR}/data/storage:/var/www/html/storage
+    - ${APP_DATA_DIR}/korean/lang/ko:/var/www/html/resources/lang/ko:ro
+    - ${APP_DATA_DIR}/korean/lang/ko.json:/var/www/html/resources/lang/ko.json:ro
+    - ${APP_DATA_DIR}/korean/lang/en/settings.php:/var/www/html/resources/lang/en/settings.php:ro
+    - ${APP_DATA_DIR}/korean/config/lang-detector.php:/var/www/html/config/lang-detector.php:ro
+    - ${APP_DATA_DIR}/korean/js/ko.json:/var/www/html/public/js/langs/ko.json:ro
+  db:
+    image: mariadb:11.4
+    user: 1000:1000
+    restart: on-failure
+    stop_grace_period: 1m
+    environment:
+      MARIADB_DATABASE: monica
+      MARIADB_USER: monica
+      MARIADB_PASSWORD: $APP_HAU_MONICA_DB_PASSWORD
+      MARIADB_RANDOM_ROOT_PASSWORD: '1'
+    volumes:
+    - ${APP_DATA_DIR}/data/mysql:/var/lib/mysql

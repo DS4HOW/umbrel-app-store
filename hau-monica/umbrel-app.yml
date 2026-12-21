@@ -1,0 +1,26 @@
+manifestVersion: 1
+id: hau-monica
+name: Monica
+tagline: 아는 사람들의 연락처와 기억을 모아 두는 개인용 CRM
+icon: https://raw.githubusercontent.com/monicahq/monica/v4.1.2/public/img/monica_512.svg
+category: social
+version: "4.1.2-ko1"
+port: 8735
+description: >-
+  Monica 4.1.2 개인용 관계 관리 앱에 한국어 번역을 넣은 버전이에요.
+
+
+  공식 monica:4.1.2-apache 이미지를 그대로 쓰고, 한국어 번역 파일만 함께 끼워 넣어요.
+developer: Monica
+website: https://www.monicahq.com
+submitter: Hau
+submission: https://github.com/monicahq/monica
+repo: https://github.com/monicahq/monica
+support: https://github.com/monicahq/monica/issues
+gallery: []
+releaseNotes: >-
+  한국어 번역 첫 버전이에요.
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""

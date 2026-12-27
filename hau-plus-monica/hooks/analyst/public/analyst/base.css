@@ -1,0 +1,53 @@
+/* 모든 화면이 함께 쓰는 색·글꼴·왼쪽 메뉴 */
+:root{--bg:#04090c;--panel:#08131a;--raise:#0d1c24;--line:#17303a;--edge:#3d6673;--tx:#d3e6ea;--hi:#f2fbfd;--dim:#86a6af;--ice:#7fe3f5;--sig:#ff6b3d;--on-sig:#0b0402;--rail:208px;
+--display:'Orbit','Noto Sans KR',sans-serif;--body:'Noto Sans KR','Malgun Gothic',sans-serif;color-scheme:dark}
+/* 네 모서리 꺾쇠. 상자를 통째로 두르는 테두리 대신 쓴다. */
+.an-corner{--c:var(--edge);background-image:linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c)),linear-gradient(var(--c),var(--c));background-repeat:no-repeat;background-size:16px 1px,1px 16px;background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%}
+.an-top{position:fixed;z-index:40;inset:0 auto 0 0;width:var(--rail);display:flex;flex-direction:column;gap:18px;padding:20px 0 16px;background:linear-gradient(180deg,#07141b,#04090c 70%);border-right:1px solid var(--line);font:15px/1.5 var(--body);view-transition-name:rail}
+.an-top a{text-decoration:none;text-shadow:none}
+.an-top svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.5}
+.an-logo,.an-logo:hover{display:flex;align-items:center;gap:12px;padding:0 20px;font:24px/1 var(--display);color:var(--hi)}
+.an-logo svg{color:var(--ice)}
+.an-logo .spin{transform-origin:17px 17px;animation:an-spin 5s linear infinite}
+.an-logo .spin path{fill:var(--sig);stroke:none;opacity:.75}
+.an-clock{padding:0 20px;font:13px/1.45 var(--display);color:var(--dim)}
+.an-clock b{display:block;font-size:26px;line-height:1.2;font-weight:400;color:var(--ice);font-variant-numeric:tabular-nums}
+.an-find{padding:0 16px;margin:0}
+.an-find input{width:100%;height:44px;padding:0 12px;background:#04090c;border:0;border-bottom:1px solid var(--edge);color:var(--hi);font:15px var(--body)}
+.an-find input:focus{border-color:var(--sig);outline:0}
+.an-nav{display:flex;flex-direction:column}
+.an-nav a{position:relative;display:flex;align-items:center;gap:14px;min-height:48px;padding:0 20px;font:16px/1.2 var(--display);color:var(--dim);transition:color .2s,padding .25s}
+.an-nav a::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(127,227,245,.16),transparent);transform:scaleX(0);transform-origin:0 0;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.an-nav a>*{position:relative}
+.an-nav a:hover,.an-nav a:focus-visible{color:var(--hi);padding-left:26px}
+.an-nav a:hover::before{transform:none}
+.an-nav a.on{color:var(--hi)}
+.an-nav a.on svg{color:var(--sig)}
+.an-nav a.on::before{transform:none;background:linear-gradient(90deg,rgba(255,107,61,.3),transparent)}
+.an-tools{margin-top:auto;padding:0 16px;display:grid;gap:4px}
+.an-tools a,.an-tools button{display:flex;align-items:center;min-height:44px;padding:0 4px;background:none;border:0;color:var(--dim);font:14px var(--body);text-align:left;cursor:pointer}
+.an-tools a:hover,.an-tools button:hover{color:var(--hi)}
+.an-tools a.an-add{justify-content:center;margin-bottom:6px;background:var(--sig);color:var(--on-sig);font-weight:700}
+.an-tools a.an-add:hover{background:#ff8a63;color:var(--on-sig)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+@keyframes an-spin{to{transform:rotate(360deg)}}
+@keyframes an-in{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+/* 화면을 넘길 때 위에서 아래로 훑으며 바뀐다 */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:an-out .16s both}
+::view-transition-new(root){animation:an-in .42s cubic-bezier(.2,.7,.2,1) both}
+@keyframes an-out{to{opacity:0}}
+@media (max-width:900px){
+:root{--rail:0px}
+.an-top{position:relative;width:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 16px;border-right:0;border-bottom:1px solid var(--line);background:var(--bg)}
+.an-logo,.an-logo:hover,.an-clock{padding:0}.an-logo{font-size:20px}
+.an-clock span{display:none}.an-clock b{font-size:15px}
+.an-tools{margin:0 0 0 auto;padding:0;display:flex;gap:12px}
+.an-tools a.an-add{margin:0;padding:0 14px}.an-tools [data-motion]{display:none}
+.an-find{order:5;flex:1 1 100%;padding:0}
+.an-nav{position:fixed;z-index:41;inset:auto 0 0 0;flex-direction:row;background:#07141b;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
+.an-nav a,.an-nav a:hover{flex:1;flex-direction:column;justify-content:center;gap:4px;min-height:60px;padding:0;font-size:13px}
+body{padding-bottom:62px}}
+@media (max-width:480px){.an-clock{display:none}}
+/* 움직임 끄기: 기기 설정이나 메뉴의 단추 */
+.still *,.still *::before,.still *::after{animation:none!important;transition:none!important}

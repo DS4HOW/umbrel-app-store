@@ -4,7 +4,7 @@ name: Monica
 tagline: 아는 사람들의 연락처와 기억을 모아 두는 개인용 CRM
 icon: https://raw.githubusercontent.com/monicahq/monica/v4.1.2/public/img/monica_512.svg
 category: social
-version: "4.1.2-ko5"
+version: "4.1.2-ko6"
 port: 8735
 description: >-
   Monica 4.1.2 개인용 관계 관리 앱에 한국어 번역을 넣은 버전이에요.
@@ -19,7 +19,10 @@ repo: https://github.com/monicahq/monica
 support: https://github.com/monicahq/monica/issues
 gallery: []
 releaseNotes: >-
-  백업 폴더 권한 문제를 고치고, 백업이 실패하면 1분 뒤 다시 시도해요. 사본은 엄브럴 파일 앱의 Downloads/monica-backups에도 남겨요.
+  화면을 첩보 영화 속 프로그램처럼 바꾸고, 첫 화면에 움직이는 인물 관계도를 넣었어요. 메뉴는 왼쪽에 있고, 움직임은 메뉴 아래에서 끌 수 있어요. 원래 대시보드는 메뉴의 '알림·할 일'에 있어요.
+
+
+  관계도에서 인물 사진을 올리고 대표 사진을 고를 수 있어요. 명령창에는 서버 안의 Ollama(qwen3.5:4b)를 쓰고, 연락처 내용은 서버 밖으로 나가지 않아요.
 permissions:
   - STORAGE_DOWNLOADS
 dependencies: []

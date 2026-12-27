@@ -25,6 +25,10 @@ services:
       DB_PASSWORD: $APP_HAU_PLUS_MONICA_DB_PASSWORD
       MAIL_MAILER: log
       MAIL_DRIVER: log
+      # 분석 단말: 로컬 AI(엄브럴 Ollama 앱)와 새 화면 전용 캐시 폴더
+      ANALYST_OLLAMA_URL: http://ollama_ollama_1:11434
+      ANALYST_MODEL: qwen3.5:4b
+      VIEW_COMPILED_PATH: /tmp/analyst-views
     volumes:
     - ${APP_DATA_DIR}/data/storage:/var/www/html/storage
     - ${APP_DATA_DIR}/korean/lang/ko:/var/www/html/resources/lang/ko:ro
@@ -32,6 +36,17 @@ services:
     - ${APP_DATA_DIR}/korean/lang/en/settings.php:/var/www/html/resources/lang/en/settings.php:ro
     - ${APP_DATA_DIR}/korean/config/lang-detector.php:/var/www/html/config/lang-detector.php:ro
     - ${APP_DATA_DIR}/korean/js/ko.json:/var/www/html/public/js/langs/ko.json:ro
+    # 업데이트 때 엄브럴이 복사해 주는 폴더가 hooks뿐이라 새 화면 파일을 그 안에 둬요.
+    - ${APP_DATA_DIR}/hooks/analyst/app/Http/Controllers/AnalystController.php:/var/www/html/app/Http/Controllers/AnalystController.php:ro
+    - ${APP_DATA_DIR}/hooks/analyst/app/Services/Analyst:/var/www/html/app/Services/Analyst:ro
+    - ${APP_DATA_DIR}/hooks/analyst/config/analyst.php:/var/www/html/config/analyst.php:ro
+    - ${APP_DATA_DIR}/hooks/analyst/routes/analyst.php:/var/www/html/routes/analyst.php:ro
+    - ${APP_DATA_DIR}/hooks/analyst/routes/web.php:/var/www/html/routes/web.php:ro
+    - ${APP_DATA_DIR}/hooks/analyst/public/analyst:/var/www/html/public/analyst:ro
+    - ${APP_DATA_DIR}/hooks/analyst/resources/views/analyst:/var/www/html/resources/views/analyst:ro
+    - ${APP_DATA_DIR}/hooks/analyst/resources/views/layouts/skeleton.blade.php:/var/www/html/resources/views/layouts/skeleton.blade.php:ro
+    - ${APP_DATA_DIR}/hooks/analyst/resources/views/marketing/skeleton.blade.php:/var/www/html/resources/views/marketing/skeleton.blade.php:ro
+    - ${APP_DATA_DIR}/hooks/analyst/resources/views/partials/header.blade.php:/var/www/html/resources/views/partials/header.blade.php:ro
   cron:
     image: monica:4.1.2-apache
     restart: on-failure

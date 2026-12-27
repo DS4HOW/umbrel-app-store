@@ -1,0 +1,36 @@
+/* 관계도 말고 Monica 원래 화면들에 입히는 디자인. 색은 dark.css, 여기서는 글꼴과 손본 곳만 다룬다. */
+@import url(base.css);
+@import url(dark.css);
+html{background:var(--bg)}
+body{background:radial-gradient(90% 70vh at 60% 0,#0b2029 0,#061016 55%,#04090c 100%) no-repeat;color:var(--tx);padding-left:var(--rail)}
+.bg-gray-monica{background-color:var(--bg)}
+body,button,input,select,textarea,.btn{font-family:var(--body)}
+body{word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{font-family:var(--display);font-weight:400;color:var(--hi)}
+.an-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+input:not([type=checkbox]):not([type=radio]):not([type=submit]),select,textarea{background-color:#04090c;color:var(--hi);border-color:var(--edge)}
+input::placeholder,textarea::placeholder{color:var(--dim)}
+.br2,.br3,.btn,.badge,input,select,textarea,.pretty-tag,.modal-content,.dropdown-menu{border-radius:0}
+.btn-primary,.btn-primary:hover,.btn-primary:focus,.btn-primary:active,.btn-primary:not(:disabled):not(.disabled):active{background:var(--sig);border-color:var(--sig);color:var(--on-sig);box-shadow:none;text-shadow:none;font-weight:700}
+.btn-primary:hover{background:#ff8a63}
+.btn:not(.btn-primary):not(.btn-danger):not(.btn-warning):not(.btn-success){background:var(--line);border-color:var(--line);color:var(--hi)}
+.btn{box-shadow:none;text-shadow:none}
+/* 상자는 테두리 대신 윗선 하나로 띄우고, 화면이 열릴 때 차례로 펼친다 */
+.ba.br2,.ba.br3{border-color:transparent;border-top-color:var(--edge)}
+.bg-white{background-color:rgba(8,21,28,.92)}
+#app>section,#app>div:not([class*=modal]),#app .main-content{animation:an-in .5s cubic-bezier(.2,.7,.2,1) .08s backwards}
+.an-find .header-search-input,.an-find input{height:44px}
+/* 로그인 화면 */
+body.marketing{padding:0;background:radial-gradient(70% 70% at 50% 50%,#0b2029 0,#04090c 100%) fixed;min-height:100vh}
+.an-globe{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.marketing>*:not(.an-globe):not(script){position:relative;z-index:1}
+.marketing .signup-box.signup-box{background:rgba(6,16,22,.9);border:0;border-top:2px solid var(--sig);border-radius:0;margin-top:9vh;animation:an-in .6s cubic-bezier(.2,.7,.2,1) .5s backwards}
+.marketing .signup-box img,footer img[src$="monica.svg"]{filter:invert(1)}
+.marketing .btn-primary,.marketing .btn-primary:hover{background:var(--sig);background-image:none;border-color:var(--sig);color:var(--on-sig)}
+/* 일지의 달력 딱지 */
+.journal-calendar-text{z-index:1}
+.journal-calendar-box img,.journal-calendar-box svg{filter:invert(.88)}
+#app .breadcrumb{background:none;border-color:var(--line)}
+/* Monica가 색칠해 만든 기본 그림은 차분한 청록으로 낮춘다. 올린 사진은 그대로 둔다. */
+img[src*="/store/avatars/"]{filter:grayscale(1) brightness(.5) sepia(1) hue-rotate(148deg) saturate(1.7)}
+.avatar,.avatar img,img.br3,img.br4,.br4{border-radius:0}
